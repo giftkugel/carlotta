@@ -9,6 +9,10 @@
     --sky: #bde0fe;
     --lilac: #dcc6ff;
     --card: #ffffff;
+    --bg: linear-gradient(160deg, #d7ecff 0%, #eadcff 50%, #ffe3d3 100%);
+    --card-border: 3px dashed var(--pink);
+    --title-gradient: linear-gradient(90deg, #ff8fb8, #ffa86b, #f2c94c, #6fcf97, #56b4f5, #a98bff);
+    --tile-shadow: 0 6px 0 rgba(74, 63, 107, 0.18);
 }
 
 * {
@@ -20,7 +24,7 @@
 body {
     font-family: 'Fredoka', system-ui, -apple-system, 'Segoe UI', sans-serif;
     color: var(--ink);
-    background: linear-gradient(160deg, #d7ecff 0%, #eadcff 50%, #ffe3d3 100%);
+    background: var(--bg);
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -74,7 +78,7 @@ body {
     content: '';
     position: absolute;
     inset: 12px;
-    border: 3px dashed var(--pink);
+    border: var(--card-border);
     border-radius: 30px;
     pointer-events: none;
 }
@@ -92,7 +96,7 @@ h1 {
 }
 
 .title-text {
-    background: linear-gradient(90deg, #ff8fb8, #ffa86b, #f2c94c, #6fcf97, #56b4f5, #a98bff);
+    background: var(--title-gradient);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -153,7 +157,7 @@ h2 {
     background: var(--block);
     padding: 20px 6px 16px;
     border-radius: 18px;
-    box-shadow: 0 6px 0 rgba(74, 63, 107, 0.18);
+    box-shadow: var(--tile-shadow);
     min-width: 0;
     display: flex;
     flex-direction: column;
@@ -221,6 +225,171 @@ h2 {
     15% { transform: scale(1.25); }
     30% { transform: scale(1); }
     45% { transform: scale(1.15); }
+}
+
+/* ------------------------------------------------------------------
+   Age-based themes (set via body[data-theme] in script.js)
+   baby (0-2) uses the defaults above.
+   ------------------------------------------------------------------ */
+
+/* Toddler (3-5): sunny playground */
+body[data-theme="toddler"] {
+    --ink: #2f3a56;
+    --ink-soft: #4a5675;
+    --pink: #ff6b8b;
+    --pink-strong: #e0446a;
+    --peach: #ff9f43;
+    --yellow: #ffd93d;
+    --mint: #6bd66b;
+    --sky: #5cb8ff;
+    --lilac: #b197fc;
+    --bg: linear-gradient(180deg, #7cc8ff 0%, #c4ecff 58%, #9be08e 58%, #6cc45e 100%);
+    --card-border: 5px solid var(--yellow);
+    --title-gradient: linear-gradient(90deg, #ff4d6d, #ff9f1c, #f2b705, #38b000, #3a86ff, #8338ec);
+    --tile-shadow: 0 8px 0 rgba(47, 58, 86, 0.3);
+}
+
+body[data-theme="toddler"] .container {
+    box-shadow: 0 14px 0 rgba(47, 58, 86, 0.15), 0 24px 50px rgba(40, 90, 60, 0.25);
+}
+
+body[data-theme="toddler"] .birth-info {
+    background: var(--yellow);
+    box-shadow: 0 5px 0 #d9a900;
+}
+
+body[data-theme="toddler"] .time-unit {
+    border-radius: 22px;
+}
+
+body[data-theme="toddler"] .time-label {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+/* Kid (6-11): space explorer */
+body[data-theme="kid"] {
+    --ink: #eef0ff;
+    --ink-soft: #b4b9e8;
+    --card: rgba(20, 22, 58, 0.9);
+    --pink: #ff5fa2;
+    --pink-strong: #ff8fc4;
+    --peach: #ff9e5e;
+    --yellow: #ffe066;
+    --mint: #4ee6b0;
+    --sky: #4cc9f0;
+    --lilac: #b388ff;
+    --bg: radial-gradient(ellipse at top, #2e2c75 0%, #15133d 55%, #07061a 100%);
+    --card-border: 2px solid rgba(179, 136, 255, 0.35);
+    --title-gradient: linear-gradient(90deg, #4cc9f0, #b388ff, #ff5fa2, #ffe066);
+}
+
+body[data-theme="kid"]::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+        radial-gradient(1.5px 1.5px at 20px 30px, #fff 50%, transparent 51%),
+        radial-gradient(1px 1px at 90px 140px, #fff 50%, transparent 51%),
+        radial-gradient(2px 2px at 160px 60px, #ffe9a8 50%, transparent 51%),
+        radial-gradient(1px 1px at 230px 200px, #fff 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 60px 230px, #cfe8ff 50%, transparent 51%);
+    background-size: 260px 260px;
+    animation: twinkle 4s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.9; }
+    50% { opacity: 0.45; }
+}
+
+body[data-theme="kid"] .container {
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(179, 136, 255, 0.2);
+}
+
+body[data-theme="kid"] .birth-info {
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid var(--lilac);
+    box-shadow: 0 0 14px rgba(179, 136, 255, 0.5);
+}
+
+body[data-theme="kid"] .time-unit {
+    background: rgba(255, 255, 255, 0.04);
+    border: 2px solid var(--block);
+    box-shadow: 0 0 16px var(--block);
+}
+
+body[data-theme="kid"] .time-value {
+    color: var(--block);
+    text-shadow: 0 0 10px var(--block);
+}
+
+/* Teen (12+): aurora with frosted glass */
+body[data-theme="teen"] {
+    --ink: #1f1d3a;
+    --ink-soft: #4f4c72;
+    --card: rgba(255, 255, 255, 0.5);
+    --pink-strong: #c13fa0;
+    --bg: linear-gradient(120deg, #a1c4fd, #c2a5f5, #fbc2eb, #8fe3cf);
+    --card-border: 1px solid rgba(255, 255, 255, 0.75);
+    --title-gradient: linear-gradient(90deg, #5b4bdb, #c13fa0, #ff7a59);
+    --tile-shadow: 0 4px 14px rgba(60, 40, 120, 0.12);
+    font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background-size: 300% 300%;
+    animation: aurora 20s ease-in-out infinite;
+}
+
+@keyframes aurora {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+body[data-theme="teen"] .container {
+    border-radius: 28px;
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(140%);
+    box-shadow: 0 20px 50px rgba(60, 40, 120, 0.18);
+}
+
+body[data-theme="teen"] .container::before {
+    inset: 0;
+    border-radius: 28px;
+}
+
+body[data-theme="teen"] h1 {
+    letter-spacing: -0.02em;
+}
+
+body[data-theme="teen"] .age-emoji {
+    animation: none;
+}
+
+body[data-theme="teen"] .birth-info {
+    background: rgba(255, 255, 255, 0.7);
+    box-shadow: 0 4px 14px rgba(60, 40, 120, 0.12);
+}
+
+body[data-theme="teen"] .time-unit,
+body[data-theme="teen"] .time-unit:nth-child(even) {
+    --block: rgba(255, 255, 255, 0.6);
+    border-radius: 16px;
+    transform: none;
+}
+
+body[data-theme="teen"] .time-unit:hover {
+    transform: translateY(-4px);
+}
+
+body[data-theme="teen"] .float {
+    font-size: 2.4rem;
+    opacity: 0.5;
+}
+
+body[data-theme="teen"] .f5,
+body[data-theme="teen"] .f6 {
+    display: none;
 }
 
 @media (max-width: 600px) {

@@ -11,7 +11,13 @@ A beautiful, responsive web page to welcome a newborn baby with a live age count
   - 🧒 Child/Teenager (6-17 years)
   - 🧑 Adult (18-64 years)
   - 🧓 Older person (65+ years)
-- **Playful Design**: Pastel nursery look with toy-block counters and floating clouds, stars and balloons (animations respect *reduced motion*)
+- **Designs That Grow Up**: The look, decorations and texts change automatically with the child's age (animations respect *reduced motion*):
+  - 0-2 years: pastel nursery with toy-block counters, clouds, stars and balloons
+  - 3-5 years: sunny playground with bright, chunky blocks
+  - 6-11 years: space explorer with a starry night sky and glowing counters
+  - 12+ years: aurora gradient with a frosted-glass card and a cleaner font
+
+  Preview any design by adding `?age=N` to the URL, e.g. `index.html?age=6`.
 - **Responsive Design**: Optimized for both desktop and mobile devices
 - **SEO-Friendly**: Includes metadata for nice link previews on social media
 
@@ -51,7 +57,8 @@ To personalize the page for your baby:
    <h1 data-en="Welcome, YourBabyName! 👶" data-de="Willkommen, YourBabyName! 👶">
    ```
 
-3. **Colors**: Customize the pastel palette via the CSS variables at the top of `style.css` (keep both copies in sync).
+3. **Colors**: Customize the pastel palette via the CSS variables at the top of `style.css`, and the age designs via the `body[data-theme="…"]` blocks (keep both copies in sync).
+4. **Age designs**: The age thresholds, decorations and per-age texts live in the `THEMES` array in `script.js` (both variants).
 
 ## Deployment
 

@@ -81,7 +81,7 @@ $units = ['years', 'months', 'days', 'hours', 'minutes', 'seconds'];
     <!-- Fonts & Stylesheets -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@400;600;700&display=swap">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -116,7 +116,7 @@ $units = ['years', 'months', 'days', 'hours', 'minutes', 'seconds'];
 
         <div class="footer">
             <span class="heart">💕</span>
-            <span><?= e($t['footer']) ?></span>
+            <span class="footer-text"><?= e($t['footer']) ?></span>
             <span class="heart">💕</span>
         </div>
     </div>
