@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome Carlotta! 👶</title>
+    <title data-en="Welcome, Carlotta! 👶" data-de="Willkommen, Carlotta! 👶">Welcome, Carlotta! 👶</title>
 
     <!-- SEO Meta Tags -->
     <meta name="description" content="Welcome page for baby Carlotta, born on January 6, 2026. Watch her time on Earth grow with a live counter.">
@@ -11,31 +11,45 @@
 
     <!-- Open Graph Meta Tags for Facebook, LinkedIn, etc. -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Welcome Carlotta! 👶">
-    <meta property="og:description" content="A precious new life has begun. Carlotta was born on January 6, 2026 at 20:03.">
+    <meta property="og:url" content="https://giftkugel.github.io/carlotta/">
+    <meta property="og:title" content="Welcome, Carlotta! 👶">
+    <meta property="og:description" content="Welcome page for baby Carlotta, born on January 6, 2026. Watch her time on Earth grow with a live counter.">
     <meta property="og:site_name" content="Welcome Carlotta">
 
     <!-- Twitter Card Meta Tags -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Welcome Carlotta! 👶">
-    <meta name="twitter:description" content="A precious new life has begun. Carlotta was born on January 6, 2026 at 20:03.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Welcome, Carlotta! 👶">
+    <meta name="twitter:description" content="Welcome page for baby Carlotta, born on January 6, 2026. Watch her time on Earth grow with a live counter.">
 
     <!-- Theme Color -->
-    <meta name="theme-color" content="#ff6b9d">
+    <meta name="theme-color" content="#eadcff">
 
-    <!-- Stylesheets -->
+    <!-- Fonts & Stylesheets -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="sky" aria-hidden="true">
+        <span class="float f1">☁️</span>
+        <span class="float f2">🌙</span>
+        <span class="float f3">🧸</span>
+        <span class="float f4">🎈</span>
+        <span class="float f5">⭐</span>
+        <span class="float f6">⭐</span>
+    </div>
+
     <div class="container">
-        <h1 data-en="Welcome, Carlotta! 👶" data-de="Willkommen, Carlotta! 👶">Welcome, Carlotta! 👶</h1>
-        <p class="subtitle" data-en="A new life has begun" data-de="Ein neues Leben hat begonnen">A precious new life has begun</p>
+        <h1><span class="title-text" data-en="Welcome, Carlotta!" data-de="Willkommen, Carlotta!">Welcome, Carlotta!</span> <span class="age-emoji" id="age-emoji">👶</span></h1>
+        <p class="subtitle" data-en="A precious new life has begun" data-de="Ein kostbares neues Leben hat begonnen">A precious new life has begun</p>
 
         <div class="birth-info">
-            <strong data-en="Born:" data-de="Geboren:">Born:</strong> <span class="birth-date" data-en="January 6, 2026 at 20:03" data-de="6. Januar 2026 um 20:03">January 6, 2026 at 20:03</span>
+            <strong data-en="Born:" data-de="Geboren:">Born:</strong>
+            <span data-en="January 6, 2026 at 20:03" data-de="6. Januar 2026 um 20:03">January 6, 2026 at 20:03</span>
         </div>
 
-        <h2 style="color: #667eea; margin-bottom: 20px;" data-en="Time on Earth" data-de="Zeit auf der Erde">Time on Earth</h2>
+        <h2 data-en="Time on Earth" data-de="Zeit auf der Erde">Time on Earth</h2>
 
         <div class="timer-grid">
             <div class="time-unit">
@@ -64,12 +78,13 @@
             </div>
         </div>
 
-        <div class="footer" data-en="💕 Every moment is precious 💕" data-de="💕 Jeder Moment ist kostbar 💕">
-            💕 Every moment is precious 💕
+        <div class="footer">
+            <span class="heart">💕</span>
+            <span data-en="Every moment is precious" data-de="Jeder Moment ist kostbar">Every moment is precious</span>
+            <span class="heart">💕</span>
         </div>
     </div>
 
-    <!-- Scripts -->
     <script src="script.js"></script>
 </body>
 </html>
